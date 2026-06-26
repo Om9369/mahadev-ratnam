@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { sendOrderConfirmationEmail } from "@/lib/resend";
 
 // Server-side supabase with service role to bypass RLS for admin reads
 const supabase = createClient(
@@ -80,6 +81,25 @@ export async function POST(request) {
 
     // 3. Clear the user's cart in Supabase after order is placed
     await supabase.from("cart_items").delete().eq("user_id", userId);
+
+    // 4. Send confirmation email if Resend is configured
+    if (process.env.RESEND_API_KEY) {
+      try {
+        // Get user email from auth or profiles
+        const { data: userData } = await supabase
+          .from("profiles")
+          .select("email, name")
+          .eq("id", userId)
+          .single();
+        
+        if (userData?.email) {
+          await sendOrderConfirmationEmail(order, userData.email);
+        }
+      } catch (emailError) {
+        console.error("Failed to send email:", emailError);
+        // Don't fail the order if email fails
+      }
+    }
 
     return NextResponse.json({ success: true, order });
   } catch (e) {

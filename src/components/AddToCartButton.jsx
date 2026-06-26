@@ -24,7 +24,6 @@ export default function AddToCartButton({ product }) {
   const cartItem = cart.cart.find((item) => item.id === product.id && item.purity === selectedPurity);
 
   const handleAddToCart = () => {
-    console.log("Add to cart clicked", { product, selectedPurity });
     cart.addToCart(product, selectedPurity);
     cart.setIsOpen(true);
   };
@@ -35,10 +34,7 @@ export default function AddToCartButton({ product }) {
       <div className="flex gap-2">
         {purityArray.includes("18K") && (
           <button
-            onClick={() => {
-              console.log("18K clicked");
-              setSelectedPurity("18K");
-            }}
+            onClick={() => setSelectedPurity("18K")}
             className={`flex-1 py-2 px-3 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
               selectedPurity === "18K"
                 ? "bg-[#0F0A06] text-[#C9A84C] border-2 border-[#C9A84C]"
@@ -50,10 +46,7 @@ export default function AddToCartButton({ product }) {
         )}
         {purityArray.includes("22K") && (
           <button
-            onClick={() => {
-              console.log("22K clicked");
-              setSelectedPurity("22K");
-            }}
+            onClick={() => setSelectedPurity("22K")}
             className={`flex-1 py-2 px-3 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
               selectedPurity === "22K"
                 ? "bg-[#C9A84C] text-[#0F0A06] border-2 border-[#C9A84C]"

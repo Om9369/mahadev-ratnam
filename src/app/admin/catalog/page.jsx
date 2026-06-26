@@ -33,12 +33,7 @@ const showToast = (type, text) => {
   }, 3000);
 };
 
-  // Fetch products on mount
-  useEffect(() => {
-    fetchProducts();
-  }, []);
-
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch("/api/inventory");
@@ -53,7 +48,12 @@ const showToast = (type, text) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  // Fetch products on mount
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
 
   const handleDelete = async (id) => {
 

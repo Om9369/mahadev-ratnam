@@ -143,8 +143,7 @@ const showToast = (type, text) => {
       }
     } catch (error) {
       console.error(error);
-     setMessage("Something went wrong. Please try again.");
-setMessageType("error");
+     showToast("error", "Something went wrong. Please try again.");
     } finally {
       setSaving(false);
     }

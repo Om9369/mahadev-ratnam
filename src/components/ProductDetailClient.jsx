@@ -6,6 +6,8 @@ import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
 import WishlistButton from "@/components/WishlistButton";
 import { useGoldPrice } from "@/contexts/GoldPriceContext";
+import { ProductJsonLd } from "@/components/JsonLd";
+import ProductReviews from "@/components/ProductReviews";
 
 export default function ProductDetailClient({ product, relatedProducts }) {
   const { calculateProductPrice, getPricePerGram, isLoading: goldPriceLoading } = useGoldPrice();
@@ -92,6 +94,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
 
   return (
     <>
+      <ProductJsonLd product={product} />
       <main className="pt-28 min-h-screen bg-[#FCF8F3] pb-20">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 mb-8">
           <nav className="flex items-center gap-2 text-xs font-sans text-[#9A8870]">
@@ -216,18 +219,6 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                     ))}
                   </div>
                 </div>
-
-                {sizeCategory && (
-                  <div className="flex items-center justify-between pt-2 border-t border-[#F0E6D0]">
-                    <span className="text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold">Size Guide</span>
-                    <button
-                      onClick={() => setShowSizeGuide(true)}
-                      className="text-[10px] text-[#C9A84C] font-bold font-sans px-3 py-1 rounded-full border border-[#C9A84C]/40 hover:bg-[#C9A84C] hover:text-[#0F0A06] transition-colors"
-                    >
-                      View Chart →
-                    </button>
-                  </div>
-                )}
               </div>
 
               {product.weight && (
@@ -260,15 +251,12 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 </div>
               )}
 
-              {/* Show size guide only for rings, bangles, chains, necklaces */}
-              {(sizeCategory === "rings" || sizeCategory === "bangles" || sizeCategory === "chains" || sizeCategory === "necklaces") && (
+              {/* Show size guide for categories that have size charts */}
+              {sizeCategory && (
                 <div className="flex items-center justify-between pt-2 border-t border-[#F0E6D0]">
                   <span className="text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold">Size Guide</span>
                   <button
-                    onClick={() => {
-                      console.log("Size guide button clicked");
-                      setShowSizeGuide(true);
-                    }}
+                    onClick={() => setShowSizeGuide(true)}
                     className="text-[10px] text-[#C9A84C] font-bold font-sans px-3 py-1 rounded-full border border-[#C9A84C]/40 hover:bg-[#C9A84C] hover:text-[#0F0A06] transition-colors"
                   >
                     View Chart →
@@ -395,6 +383,9 @@ export default function ProductDetailClient({ product, relatedProducts }) {
             </div>
           </section>
         )}
+
+        {/* Product Reviews */}
+        <ProductReviews productId={product.id} />
       </main>
 
       {/* Size Guide Modal */}
