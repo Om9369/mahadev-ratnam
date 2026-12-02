@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import AdminProtected from "@/components/AdminProtected";
@@ -225,7 +225,7 @@ const showToast = (type, text) => {
       <section className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between gap-4">
           <div>
-            <Link href="/admin" className="text-[#b08a32] hover:underline text-sm font-medium">
+            <Link href="/admin" className="text-[#C9A84C] hover:underline text-sm font-medium">
               ← Back to Admin
             </Link>
 
@@ -248,7 +248,7 @@ const showToast = (type, text) => {
 
         {loading ? (
           <div className="mt-20 text-center py-10 text-gray-500">
-            <div className="animate-spin inline-block w-8 h-8 border-4 border-[#b08a32] border-t-transparent rounded-full mb-3"></div>
+            <div className="animate-spin inline-block w-8 h-8 border-4 border-[#C9A84C] border-t-transparent rounded-full mb-3"></div>
             <p className="text-sm">Loading product catalog...</p>
           </div>
         ) : products.length === 0 ? (
@@ -282,7 +282,7 @@ const showToast = (type, text) => {
                 <div className="p-5 flex-grow flex flex-col justify-between">
                   <div>
                     <div className="flex justify-between items-start">
-                      <p className="text-xs uppercase tracking-[2px] text-[#b08a32] font-semibold">
+                      <p className="text-xs uppercase tracking-[2px] text-[#C9A84C] font-semibold">
                         {product.category}
                       </p>
                       <select
@@ -315,7 +315,7 @@ const showToast = (type, text) => {
                   <div className="flex gap-3 mt-6">
                     <button
                       onClick={() => handleEditClick(product)}
-                      className="flex-1 border border-[#b08a32] text-[#b08a32] hover:bg-[#b08a32]/5 py-2.5 rounded-full text-xs font-semibold transition"
+                      className="flex-1 border border-[#C9A84C] text-[#C9A84C] hover:bg-[#C9A84C]/5 py-2.5 rounded-full text-xs font-semibold transition"
                     >
                       Edit
                     </button>
@@ -403,9 +403,9 @@ const showToast = (type, text) => {
                 <label className="text-xs font-semibold text-gray-600 mb-1">Product Image</label>
                 <div className="flex gap-4 items-center">
                   <img src={editingProduct.image} className="w-16 h-16 object-cover rounded-lg border border-[#eadfcc]" alt="Preview" />
-                  <div className="flex-grow border border-dashed border-[#eadfcc] rounded-xl p-3 text-center relative hover:border-[#b08a32] transition">
+                  <div className="flex-grow border border-dashed border-[#eadfcc] rounded-xl p-3 text-center relative hover:border-[#C9A84C] transition">
                     {uploading ? (
-                      <span className="text-xs text-[#b08a32]">Uploading...</span>
+                      <span className="text-xs text-[#C9A84C]">Uploading...</span>
                     ) : (
                       <>
                         <span className="text-xs text-gray-500">Change image</span>

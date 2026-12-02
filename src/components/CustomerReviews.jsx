@@ -75,7 +75,7 @@ export default function CustomerReviews({ limit = null }) {
   };
 
   return (
-    <section className="py-16 md:py-24 px-5 lg:px-10 bg-white">
+    <section className="py-16 md:py-24 px-5 lg:px-10 bg-white bg-[#0F0A06]">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -84,8 +84,8 @@ export default function CustomerReviews({ limit = null }) {
             <span className="text-[#C9A84C] text-[10px] tracking-[5px] uppercase font-sans font-semibold">Testimonials</span>
             <div className="w-12 h-[1px] bg-[#C9A84C]" />
           </div>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#2D2219]">What Our Customers Say</h2>
-          <p className="mt-4 text-[#7A6650] font-sans text-sm md:text-base max-w-2xl mx-auto leading-7">
+          <h2 className="font-serif text-4xl md:text-5xl text-[#2D2219] text-[#F3EAD8]">What Our Customers Say</h2>
+          <p className="mt-4 text-[#7A6650] text-[#A89D8B] font-sans text-sm md:text-base max-w-2xl mx-auto leading-7">
             Trusted by jewellery retailers across India. Here's what our valued partners have to say about their experience with Mahadev Ratnam.
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function CustomerReviews({ limit = null }) {
           {displayReviews.map((review) => (
             <div
               key={review.id}
-              className="bg-[#FCF8F3] rounded-2xl p-6 border border-[#E8D8B8] hover:border-[#C9A84C]/40 hover:shadow-xl transition-all duration-500 relative"
+              className="bg-[#FCF8F3] rounded-2xl p-6 border border-[#333333] hover:border-[#C9A84C]/40 hover:shadow-xl transition-all duration-500 relative"
             >
               {/* Quote Icon */}
               <Quote className="text-[#C9A84C]/20 absolute top-4 right-4" size={32} />

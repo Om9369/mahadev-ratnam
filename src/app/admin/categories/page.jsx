@@ -17,7 +17,7 @@ export default function AdminCategoriesPage() {
     <AdminProtected>
       <main className="min-h-screen bg-[#fffaf3] pt-44 md:pt-48 px-4 md:px-6 pb-16">
         <section className="max-w-6xl mx-auto">
-          <Link href="/admin" className="text-[#b08a32] text-sm">
+          <Link href="/admin" className="text-[#C9A84C] text-sm">
             ← Back to Admin
           </Link>
 
@@ -35,7 +35,7 @@ export default function AdminCategoriesPage() {
                 key={cat}
                 className="bg-white border border-[#eadfcc] rounded-2xl p-6 shadow-sm"
               >
-                <h2 className="text-2xl font-serif text-[#b08a32]">
+                <h2 className="text-2xl font-serif text-[#C9A84C]">
                   {cat}
                 </h2>
 

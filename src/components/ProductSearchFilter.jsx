@@ -43,7 +43,7 @@ export default function ProductSearchFilter({ onFilterChange }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E8D8B8] p-6 shadow-sm">
+    <div className="bg-white bg-[#1A1511] rounded-2xl md:rounded-3xl overflow-hidden border border-[#E8D8B8] border-[#333333] hover:border-[#C9A84C]/40 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col p-6">
       {/* Search Bar */}
       <div className="relative mb-4">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9A8870]" size={18} />
@@ -55,7 +55,7 @@ export default function ProductSearchFilter({ onFilterChange }) {
             setSearchTerm(e.target.value);
             handleFilterChange();
           }}
-          className="w-full pl-12 pr-10 py-3 border border-[#E8D8B8] rounded-xl text-sm font-sans text-[#2D2219] placeholder-[#9A8870] focus:outline-none focus:border-[#C9A84C] transition-colors"
+          className="w-full pl-12 pr-10 py-3 border border-[#E8D8B8] border-[#333333] rounded-xl text-sm font-sans text-[#2D2219] text-[#F3EAD8] placeholder-[#9A8870] placeholder-[#A89D8B] focus:outline-none focus:border-[#C9A84C] transition-colors"
         />
         {searchTerm && (
           <button
@@ -97,7 +97,7 @@ export default function ProductSearchFilter({ onFilterChange }) {
                 className={`px-4 py-2 rounded-full text-xs font-sans font-semibold transition-all ${
                   selectedCategory === cat
                     ? "bg-[#C9A84C] text-[#0F0A06]"
-                    : "bg-[#FCF8F3] text-[#2D2219] border border-[#E8D8B8] hover:border-[#C9A84C]"
+                    : "bg-[#FCF8F3] bg-[#1A1511] text-[#2D2219] text-[#F3EAD8] border border-[#E8D8B8] border-[#333333] hover:border-[#C9A84C]"
                 }`}
               >
                 {cat === "all" ? "All" : cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -122,7 +122,7 @@ export default function ProductSearchFilter({ onFilterChange }) {
                 className={`flex-1 py-2 rounded-full text-xs font-sans font-semibold transition-all ${
                   selectedPurity === purity
                     ? "bg-[#C9A84C] text-[#0F0A06]"
-                    : "bg-[#FCF8F3] text-[#2D2219] border border-[#E8D8B8] hover:border-[#C9A84C]"
+                    : "bg-[#FCF8F3] bg-[#1A1511] text-[#2D2219] text-[#F3EAD8] border border-[#E8D8B8] border-[#333333] hover:border-[#C9A84C]"
                 }`}
               >
                 {purity === "all" ? "All" : purity}
@@ -147,7 +147,7 @@ export default function ProductSearchFilter({ onFilterChange }) {
                 className={`px-4 py-2 rounded-full text-xs font-sans font-semibold transition-all ${
                   priceRange === range.value
                     ? "bg-[#C9A84C] text-[#0F0A06]"
-                    : "bg-[#FCF8F3] text-[#2D2219] border border-[#E8D8B8] hover:border-[#C9A84C]"
+                    : "bg-[#FCF8F3] bg-[#1A1511] text-[#2D2219] text-[#F3EAD8] border border-[#E8D8B8] border-[#333333] hover:border-[#C9A84C]"
                 }`}
               >
                 {range.label}
@@ -159,7 +159,7 @@ export default function ProductSearchFilter({ onFilterChange }) {
         {/* Clear Filters Button */}
         <button
           onClick={clearFilters}
-          className="w-full py-3 border border-red-200 text-red-600 rounded-xl text-xs font-sans font-semibold hover:bg-red-50 transition-colors"
+          className="w-full py-3 border border-red-200 text-red-600 border-red-200 text-red-600 rounded-xl text-xs font-sans font-semibold hover:bg-red-50 hover:bg-red-800 transition-colors"
         >
           Clear All Filters
         </button>

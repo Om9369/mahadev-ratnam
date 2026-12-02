@@ -78,7 +78,7 @@ export default function ProductsClient() {
         {/* Products Grid */}
         <div className="lg:col-span-3">
           {filteredProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-2xl border border-[#E8D8B8]">
+            <div className="text-center py-20 bg-white bg-[#1A1511] rounded-2xl border border-[#E8D8B8] border-[#333333]">
               <div className="text-6xl mb-6 text-[#C9A84C]">✦</div>
               <h3 className="font-serif text-2xl text-[#2D2219] mb-4">No products found</h3>
               <p className="text-[#7A6650] font-sans mb-6">Try adjusting your filters or search terms</p>
@@ -101,7 +101,7 @@ export default function ProductsClient() {
                 return (
                   <div
                     key={product.id || product.slug}
-                    className="group bg-white rounded-2xl md:rounded-3xl overflow-hidden border border-[#E8D8B8] hover:border-[#C9A84C]/40 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col"
+                    className="group bg-white bg-[#1A1511] rounded-2xl md:rounded-3xl overflow-hidden border border-[#E8D8B8] border-[#333333] hover:border-[#C9A84C]/40 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col"
                   >
                     <div className="relative overflow-hidden">
                       <Link href={`/products/${product.slug}`}>

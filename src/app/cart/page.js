@@ -2,6 +2,7 @@
 
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from '@/lib/supabase';
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,11 +36,17 @@ export default function CartPage() {
     setOrderError("");
 
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
       const res = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        credentials: "include",
+        // No userId needed – server derives it from auth session
         body: JSON.stringify({
-          userId: auth.rawUser.id,
           cartItems: cart.cart,
           cartTotal: cart.cartTotal,
           notes: "Order placed via website",

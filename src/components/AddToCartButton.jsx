@@ -35,10 +35,10 @@ export default function AddToCartButton({ product }) {
         {purityArray.includes("18K") && (
           <button
             onClick={() => setSelectedPurity("18K")}
-            className={`flex-1 py-2 px-3 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
+            className={`flex-1 py-2 px-3 rounded-full text-xs md:text-sm font-semibold transition-all ${
               selectedPurity === "18K"
-                ? "bg-[#0F0A06] text-[#C9A84C] border-2 border-[#C9A84C]"
-                : "bg-white text-[#2D2219] border-2 border-[#E8D8B8] hover:border-[#C9A84C]"
+                ? "bg-[#C9A84C] text-[#0F0A06] border-2 border-[#C9A84C]"
+                : "bg-[#FCF8F3] text-[#2D2219] border-2 border-[#E8D8B8] bg-[#1A1511] text-[#F3EAD8] hover:border-[#C9A84C]"
             }`}
           >
             18K
@@ -47,10 +47,10 @@ export default function AddToCartButton({ product }) {
         {purityArray.includes("22K") && (
           <button
             onClick={() => setSelectedPurity("22K")}
-            className={`flex-1 py-2 px-3 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
+            className={`flex-1 py-2 px-3 rounded-full text-xs md:text-sm font-semibold transition-all ${
               selectedPurity === "22K"
                 ? "bg-[#C9A84C] text-[#0F0A06] border-2 border-[#C9A84C]"
-                : "bg-white text-[#2D2219] border-2 border-[#E8D8B8] hover:border-[#C9A84C]"
+                : "bg-[#FCF8F3] text-[#2D2219] border-2 border-[#E8D8B8] bg-[#1A1511] text-[#F3EAD8] hover:border-[#C9A84C]"
             }`}
           >
             22K
@@ -82,7 +82,7 @@ export default function AddToCartButton({ product }) {
       ) : (
         <button
           onClick={handleAddToCart}
-          className="btn-dark w-full py-3 rounded-full text-sm font-semibold"
+          className="btn-dark w-full py-3 rounded-full text-sm font-semibold bg-[#0F0A06] text-[#F3EAD8]"
         >
           Add to Cart
         </button>

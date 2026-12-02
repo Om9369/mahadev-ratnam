@@ -5,7 +5,8 @@ import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useState, useEffect } from "react";
-import { Menu, ShoppingBag, X, ChevronDown, Phone, Heart, User } from "lucide-react";
+import { Menu, ShoppingBag, X, ChevronDown, Phone, Heart, User, Sun, Moon } from "lucide-react";
+
 
 const categories = [
   {
@@ -73,11 +74,15 @@ const categories = [
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const cart = useCart();
+
   const wishlist = useWishlist();
   const auth = useAuth();
+  const cart = useCart();
+  const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -90,11 +95,7 @@ export default function Navbar() {
       
 
       {/* Main Navbar */}
-      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${
-        scrolled
-          ? "bg-[#0F0A06]/97 backdrop-blur-xl shadow-2xl border-b border-[#C9A84C]/20"
-          : "bg-[#0F0A06]/90 backdrop-blur-md border-b border-[#C9A84C]/10"
-      }`}>
+<nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${scrolled ? "bg-[#1A1008] backdrop-blur-xl shadow-2xl border-b border-[#C9A84C]/20" : "bg-[#1A1008] backdrop-blur-md border-b border-[#C9A84C]/10"}`}>
 
         {/* Main header row */}
         <div className="h-[68px] px-4 lg:px-10 flex items-center justify-between">
@@ -161,6 +162,7 @@ export default function Navbar() {
                 </span>
               )}
             </button>
+
           </div>
         </div>
 
@@ -168,10 +170,7 @@ export default function Navbar() {
         <div className="hidden lg:flex h-12 items-center justify-center gap-1 bg-[#1A1008] border-t border-[#C9A84C]/15">
           {categories.map((cat) => (
             <div key={cat.name} className="relative group h-full flex items-center px-1">
-              <Link
-                href={cat.href}
-                className="h-full flex items-center gap-1 px-3 font-sans text-[13px] text-[#D4C0A0] hover:text-[#C9A84C] font-medium tracking-wide transition-colors duration-200"
-              >
+              <Link href={cat.href} className="h-full flex items-center gap-1 px-3 font-sans text-[13px] text-[#F3EAD8] hover:text-[#C9A84C] font-medium tracking-wide transition-colors duration-200">
                 {cat.name}
                 {cat.items.length > 0 && (
                   <ChevronDown size={12} className="opacity-60 group-hover:rotate-180 transition-transform duration-300" />
@@ -254,7 +253,7 @@ export default function Navbar() {
                   key={cat.name}
                   href={cat.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between px-4 py-3.5 rounded-xl text-[#D4C0A0] hover:bg-[#1A1008] hover:text-[#C9A84C] transition-all border border-transparent hover:border-[#C9A84C]/15"
+                  className="flex items-center justify-between px-4 py-3.5 rounded-xl text-[#F3EAD8] hover:bg-[#1A1008] hover:text-[#C9A84C] transition-all border border-transparent hover:border-[#C9A84C]/15"
                 >
                   <span className="font-sans text-sm font-medium tracking-wide">{cat.name}</span>
                   <span className="text-[#C9A84C] text-lg">›</span>

@@ -18,13 +18,13 @@ export default function CartDrawer() {
       />
 
       {/* Drawer */}
-      <div className="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div className="absolute right-0 top-0 h-full w-full max-w-md bg-white bg-[#1A1A1A] shadow-2xl flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-[#E8D8B8]">
-          <h2 className="font-serif text-2xl text-[#2D2219]">Your Cart</h2>
+          <h2 className="font-serif text-2xl text-[#2D2219] text-[#F3EAD8]">Your Cart</h2>
           <button
             onClick={() => cart.setIsOpen(false)}
-            className="text-[#9A8870] hover:text-[#2D2219] text-3xl transition-colors"
+            className="text-[#9A8870] text-[#A89D8B] hover:text-[#2D2219] hover:text-[#F3EAD8] text-3xl transition-colors"
           >
             ×
           </button>
@@ -108,10 +108,10 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {cart.cart.length > 0 && (
-          <div className="border-t border-[#E8D8B8] p-6 bg-[#FCF8F3]">
+          <div className="border-t border-[#E8D8B8] border-[#333333] p-6 bg-[#FCF8F3] bg-[#0F0A06]">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-sm font-sans text-[#7A6650]">Subtotal</span>
-              <span className="font-serif text-2xl text-[#2D2219]">
+              <span className="text-sm font-sans text-[#7A6650] text-[#A89D8B]">Subtotal</span>
+              <span className="font-serif text-2xl text-[#2D2219] text-[#F3EAD8]">
                 ₹{cart.cartTotal.toLocaleString("en-IN")}
               </span>
             </div>

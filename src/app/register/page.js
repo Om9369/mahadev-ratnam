@@ -49,7 +49,7 @@ export default function RegisterPage() {
         return;
       }
 
-      const result = auth.register(formData);
+      const result = await auth.register(formData);
       if (result.success) {
         router.push("/profile");
       } else {

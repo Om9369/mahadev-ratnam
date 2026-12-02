@@ -90,11 +90,11 @@ export default function ProfilePage() {
   useEffect(() => {
     if (activeTab === "orders" && auth.rawUser) {
       setOrdersLoading(true);
-      fetch(`/api/orders?userId=${auth.rawUser.id}`)
-        .then((r) => r.json())
-        .then((d) => { setOrders(d.orders || []); })
-        .catch(console.error)
-        .finally(() => setOrdersLoading(false));
+      fetch('/api/orders', { credentials: 'include' })
+      .then((r) => r.json())
+      .then((d) => { setOrders(d.orders || []); })
+      .catch(console.error)
+      .finally(() => setOrdersLoading(false));
     }
   }, [activeTab, auth.rawUser]);
 

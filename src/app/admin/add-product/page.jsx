@@ -153,7 +153,7 @@ const showToast = (type, text) => {
   <AdminProtected>
     <main className="min-h-screen bg-[#fffaf3] pt-32 md:pt-40 px-4 md:px-6 pb-16">
       <section className="max-w-6xl mx-auto">
-        <Link href="/admin" className="text-[#b08a32] hover:underline text-sm font-medium">
+        <Link href="/admin" className="text-[#C9A84C] hover:underline text-sm font-medium">
           ← Back to Admin
         </Link>
 
@@ -225,7 +225,7 @@ const showToast = (type, text) => {
                 <label className="text-xs font-semibold text-gray-600 mb-1">Upload Product Image</label>
                 <div className="border-2 border-dashed border-[#eadfcc] rounded-2xl p-6 text-center hover:border-[#b08a32] transition relative">
                   {uploading ? (
-                    <div className="py-4 text-[#b08a32] text-sm font-medium">
+                    <div className="py-4 text-[#C9A84C] text-sm font-medium">
                       Uploading to Supabase Storage...
                     </div>
                   ) : form.image ? (
@@ -355,7 +355,7 @@ const showToast = (type, text) => {
                 )}
               </div>
               <div className="p-4 bg-white">
-                <p className="text-[10px] uppercase tracking-wider text-[#b08a32] font-semibold">
+                <p className="text-[10px] uppercase tracking-wider text-[#C9A84C] font-semibold">
                   {form.subCategory || "Subcategory Name"}
                 </p>
                 <h3 className="text-lg font-serif text-[#3D3127] mt-1 truncate">
@@ -382,7 +382,7 @@ const showToast = (type, text) => {
                       </p>
                     )}
                   </div>
-                  <span className="text-[11px] font-semibold text-[#b08a32] border border-[#b08a32] px-3 py-1 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#C9A84C] border border-[#C9A84C] px-3 py-1 rounded-full">
                     View Details
                   </span>
                 </div>

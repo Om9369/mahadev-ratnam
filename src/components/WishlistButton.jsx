@@ -22,10 +22,10 @@ export default function WishlistButton({ product }) {
     <button
       onClick={handleToggleWishlist}
       className={`absolute top-3 right-3 z-20 p-2 rounded-full transition-all duration-300 ${
-        inWishlist
-          ? "bg-red-500 text-white shadow-lg"
-          : "bg-white/90 text-gray-600 hover:bg-white hover:text-red-500 shadow-md"
-      }`}
+          inWishlist
+            ? "bg-[#C9A84C] text-[#0F0A06] shadow-lg"
+            : "bg-[#1A1511]/90 text-[#A89D8B] hover:bg-[#1A1511] hover:text-[#C9A84C] shadow-md"
+        }`}
       title={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}
     >
       {inWishlist ? <HeartOff size={18} /> : <Heart size={18} />}

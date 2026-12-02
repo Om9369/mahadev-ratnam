@@ -24,11 +24,13 @@ export default function LoginPage() {
       return;
     }
 
-    const result = auth.login(email, password);
+    const result = await auth.login(email, password);
+    console.log('Login result:', result);
     if (result.success) {
       router.push("/profile");
     } else {
-      setError("Invalid email or password");
+      // Show the real error message if available, otherwise a generic one
+      setError(result.error || "Invalid email or password");
     }
     setIsSubmitting(false);
   };

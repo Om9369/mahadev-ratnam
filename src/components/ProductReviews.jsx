@@ -78,20 +78,20 @@ export default function ProductReviews({ productId }) {
 
   return (
     <div className="max-w-4xl mx-auto px-5 lg:px-10 py-12">
-      <div className="bg-white rounded-3xl border border-[#E8D8B8] p-8 shadow-sm">
+      <div className="bg-white bg-[#0F0A06] rounded-3xl border border-[#E8D8B8] border-[#333333] p-8 shadow-sm">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <h2 className="font-serif text-3xl text-[#2D2219]">Customer Reviews</h2>
+          <h2 className="font-serif text-3xl text-[#2D2219] text-[#F3EAD8]">Customer Reviews</h2>
           <button
             onClick={() => setShowReviewForm(!showReviewForm)}
-            className="btn-gold px-6 py-3 rounded-full text-sm font-semibold"
+            className="btn-gold bg-[#C9A84C] text-[#0F0A06] px-6 py-3 rounded-full text-sm font-semibold"
           >
             Write a Review
           </button>
         </div>
 
         {/* Rating Summary */}
-        <div className="grid md:grid-cols-2 gap-8 mb-8 pb-8 border-b border-[#E8D8B8]">
+        <div className="grid md:grid-cols-2 gap-8 mb-8 pb-8 border-b border-[#E8D8B8] border-[#333333]">
           <div className="text-center">
             <div className="text-5xl font-serif text-[#C9A84C] mb-2">{averageRating}</div>
             <div className="flex justify-center gap-1 mb-2">
@@ -106,23 +106,23 @@ export default function ProductReviews({ productId }) {
                 />
               ))}
             </div>
-            <p className="text-sm text-[#7A6650]">{reviews.length} reviews</p>
+            <p className="text-sm text-[#7A6650] text-[#A89D8B]">{reviews.length} reviews</p>
           </div>
 
           <div className="space-y-2">
             {ratingDistribution.map(({ star, count, percentage }) => (
               <div key={star} className="flex items-center gap-3">
                 <div className="flex items-center gap-1 w-16">
-                  <span className="text-sm font-semibold text-[#2D2219]">{star}</span>
+                  <span className="text-sm font-semibold text-[#2D2219] text-[#F3EAD8]">{star}</span>
                   <Star className="w-4 h-4 fill-[#C9A84C] text-[#C9A84C]" />
                 </div>
-                <div className="flex-1 h-2 bg-[#E8D8B8] rounded-full overflow-hidden">
+                <div className="flex-1 h-2 bg-[#E8D8B8] bg-[#333333] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#C9A84C] rounded-full transition-all duration-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <span className="text-sm text-[#7A6650] w-8">{count}</span>
+                <span className="text-sm text-[#7A6650] text-[#A89D8B] w-8">{count}</span>
               </div>
             ))}
           </div>
@@ -130,11 +130,11 @@ export default function ProductReviews({ productId }) {
 
         {/* Review Form */}
         {showReviewForm && (
-          <div className="mb-8 pb-8 border-b border-[#E8D8B8]">
-            <h3 className="font-serif text-xl text-[#2D2219] mb-4">Write Your Review</h3>
+          <div className="mb-8 pb-8 border-b border-[#E8D8B8] border-[#333333]">
+            <h3 className="font-serif text-xl text-[#2D2219] text-[#F3EAD8] mb-4">Write Your Review</h3>
             <form onSubmit={handleSubmitReview} className="space-y-4">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold mb-2">
+                <label className="block text-xs uppercase tracking-wider text-[#9A8870] text-[#A89D8B] font-sans font-semibold mb-2">
                   Rating
                 </label>
                 <div className="flex gap-2">
@@ -157,7 +157,7 @@ export default function ProductReviews({ productId }) {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold mb-2">
+                  <label className="block text-xs uppercase tracking-wider text-[#9A8870] text-[#A89D8B] font-sans font-semibold mb-2">
                     Name
                   </label>
                   <input
@@ -165,11 +165,11 @@ export default function ProductReviews({ productId }) {
                     required
                     value={newReview.name}
                     onChange={(e) => setNewReview({ ...newReview, name: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8D8B8] rounded-xl text-sm font-sans text-[#2D2219] focus:outline-none focus:border-[#C9A84C]"
+                    className="w-full px-4 py-3 border border-[#E8D8B8] border-[#333333] rounded-xl text-sm font-sans text-[#2D2219] text-[#F3EAD8] focus:outline-none focus:border-[#C9A84C] bg-[#1A1511]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold mb-2">
+                  <label className="block text-xs uppercase tracking-wider text-[#9A8870] text-[#A89D8B] font-sans font-semibold mb-2">
                     Email
                   </label>
                   <input
@@ -177,13 +177,13 @@ export default function ProductReviews({ productId }) {
                     required
                     value={newReview.email}
                     onChange={(e) => setNewReview({ ...newReview, email: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8D8B8] rounded-xl text-sm font-sans text-[#2D2219] focus:outline-none focus:border-[#C9A84C]"
+                    className="w-full px-4 py-3 border border-[#E8D8B8] border-[#333333] rounded-xl text-sm font-sans text-[#2D2219] text-[#F3EAD8] focus:outline-none focus:border-[#C9A84C] bg-[#1A1511]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold mb-2">
+                <label className="block text-xs uppercase tracking-wider text-[#9A8870] text-[#A89D8B] font-sans font-semibold mb-2">
                   Review
                 </label>
                 <textarea
@@ -191,7 +191,7 @@ export default function ProductReviews({ productId }) {
                   rows={4}
                   value={newReview.comment}
                   onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
-                  className="w-full px-4 py-3 border border-[#E8D8B8] rounded-xl text-sm font-sans text-[#2D2219] focus:outline-none focus:border-[#C9A84C] resize-none"
+                  className="w-full px-4 py-3 border border-[#E8D8B8] border-[#333333] rounded-xl text-sm font-sans text-[#2D2219] text-[#F3EAD8] focus:outline-none focus:border-[#C9A84C] resize-none bg-[#1A1511]"
                 />
               </div>
 
@@ -206,7 +206,7 @@ export default function ProductReviews({ productId }) {
                 <button
                   type="button"
                   onClick={() => setShowReviewForm(false)}
-                  className="border border-[#E8D8B8] text-[#2D2219] px-6 py-3 rounded-full text-sm font-semibold hover:border-[#C9A84C]"
+                  className="border border-[#E8D8B8] border-[#333333] text-[#2D2219] text-[#F3EAD8] px-6 py-3 rounded-full text-sm font-semibold hover:border-[#C9A84C]"
                 >
                   Cancel
                 </button>
@@ -218,11 +218,11 @@ export default function ProductReviews({ productId }) {
         {/* Reviews List */}
         <div className="space-y-6">
           {reviews.map((review) => (
-            <div key={review.id} className="border-b border-[#F0E6D0] pb-6 last:border-0">
+            <div key={review.id} className="border-b border-[#F0E6D0] border-[#333333] pb-6 last:border-0">
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-semibold text-[#2D2219]">{review.name}</span>
+                    <span className="font-semibold text-[#2D2219] text-[#F3EAD8]">{review.name}</span>
                     <div className="flex gap-0.5">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <Star
@@ -236,19 +236,19 @@ export default function ProductReviews({ productId }) {
                       ))}
                     </div>
                   </div>
-                  <span className="text-xs text-[#9A8870]">{review.date}</span>
+                  <span className="text-xs text-[#9A8870] text-[#A89D8B]">{review.date}</span>
                 </div>
-                <span className="text-xs bg-[#FCF8F3] text-[#C9A84C] px-3 py-1 rounded-full font-semibold">
+                <span className="text-xs bg-[#FCF8F3] bg-[#1A1511] text-[#C9A84C] px-3 py-1 rounded-full font-semibold">
                   Verified Purchase
                 </span>
               </div>
-              <p className="text-sm text-[#2D2219] leading-relaxed mb-3">{review.comment}</p>
+              <p className="text-sm text-[#2D2219] text-[#F3EAD8] leading-relaxed mb-3">{review.comment}</p>
               <div className="flex items-center gap-4">
-                <button className="flex items-center gap-2 text-xs text-[#7A6650] hover:text-[#C9A84C] transition-colors">
+                <button className="flex items-center gap-2 text-xs text-[#7A6650] text-[#A89D8B] hover:text-[#C9A84C] transition-colors">
                   <ThumbsUp size={14} />
                   Helpful ({review.helpful})
                 </button>
-                <button className="text-xs text-[#7A6650] hover:text-[#C9A84C] transition-colors">
+                <button className="text-xs text-[#7A6650] text-[#A89D8B] hover:text-[#C9A84C] transition-colors">
                   Report
                 </button>
               </div>

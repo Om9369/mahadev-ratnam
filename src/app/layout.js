@@ -1,11 +1,18 @@
 import { Playfair_Display, Montserrat } from "next/font/google";
-import "./globals.css";
+
 import Navbar from "@/components/Navbar";
+import "../app/globals.css";
+
 import dynamic from "next/dynamic";
 import { CombinedProvider } from "@/contexts/CombinedProvider";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
+
+
+
+
+
 
 const CartDrawer = dynamic(() => import("@/components/CartDrawer"), {
   loading: () => null,
@@ -67,7 +74,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html suppressHydrationWarning lang="en" className="scroll-smooth">
       <head>
         <OrganizationJsonLd />
         <WebSiteJsonLd />
@@ -75,7 +82,7 @@ export default function RootLayout({ children }) {
           <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         )}
       </head>
-      <body className={`${montserrat.variable} ${playfair.variable} font-sans relative min-h-screen bg-[#FCF8F3] text-[#2D2219]`}>
+      <body className={`${montserrat.variable} ${playfair.variable} font-sans relative min-h-screen bg-[#F3EAD8]`}>
         <CombinedProvider>
           <Navbar />
           {children}

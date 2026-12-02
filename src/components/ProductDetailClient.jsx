@@ -95,7 +95,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
   return (
     <>
       <ProductJsonLd product={product} />
-      <main className="pt-28 min-h-screen bg-[#FCF8F3] pb-20">
+      <main className="pt-28 min-h-screen bg-[#FCF8F3] bg-[#0F0A06] pb-20">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 mb-8">
           <nav className="flex items-center gap-2 text-xs font-sans text-[#9A8870]">
             <Link href="/" className="hover:text-[#C9A84C] transition-colors">Home</Link>
@@ -106,7 +106,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               {product.category}
             </Link>
             <span>›</span>
-            <span className="text-[#2D2219] font-medium truncate max-w-[180px]">{product.name}</span>
+            <span className="text-[#2D2219] text-[#E8D8B8] font-medium truncate max-w-[180px]">{product.name}</span>
           </nav>
         </div>
 
@@ -117,7 +117,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               <div className="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-[#C9A84C]/40 rounded-tl-2xl z-10" />
               <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-[#C9A84C]/40 rounded-br-2xl z-10" />
 
-              <div className="relative rounded-3xl overflow-hidden bg-white border border-[#E8D8B8] shadow-xl">
+              <div className="relative rounded-3xl overflow-hidden bg-white bg-[#1A1A1A] border border-[#E8D8B8] border-[#333333] shadow-xl">
                 <div className="relative w-full h-[420px] md:h-[560px]">
                   <Image
                     src={productImages[selectedImage] || product.image}
@@ -180,22 +180,22 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 </span>
               </div>
 
-              <h1 className="font-serif text-4xl md:text-5xl text-[#2D2219] leading-tight">
+              <h1 className="font-serif text-4xl md:text-5xl text-[#2D2219] text-[#F3EAD8] leading-tight">
                 {product.name}
               </h1>
 
-              <p className="mt-5 text-[#7A6650] font-sans text-sm md:text-base leading-8">
+              <p className="mt-5 text-[#2D2219] font-sans text-sm md:text-base leading-8">
                 {product.description || "Premium gold jewellery design by Mahadev Ratnam — crafted with tradition, elegance and superior purity for discerning retailers and wholesale buyers."}
               </p>
 
-              <div className="mt-8 bg-white border border-[#E8D8B8] rounded-2xl p-6 space-y-4 shadow-sm">
-                <h3 className="font-serif text-lg text-[#2D2219] border-b border-[#F0E6D0] pb-3 mb-4">
+              <div className="mt-8 bg-white bg-[#1A1A1A] border border-[#E8D8B8] border-[#333333] rounded-2xl p-6 space-y-4 shadow-sm">
+                <h3 className="font-serif text-lg text-[#2D2219] text-[#F3EAD8] border-b border-[#F0E6D0] border-[#333333] pb-3 mb-4">
                   Product Details
                 </h3>
 
                 <div className="flex items-center justify-between">
                   <span className="text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold">Weight</span>
-                  <span className="font-sans text-sm font-semibold text-[#2D2219]">{product.weight || "As per design"}</span>
+                  <span className="font-sans text-sm font-semibold text-[#2D2219] text-[#E8D8B8]">{product.weight || "As per design"}</span>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -213,7 +213,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                   <span className="text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold">Available In</span>
                   <div className="flex gap-2">
                     {purityArray.map((p) => (
-                      <span key={p} className="bg-[#FCF8F3] border border-[#C9A84C]/40 text-[#C9A84C] text-xs font-bold font-sans px-3 py-1 rounded-full">
+                      <span key={p} className="bg-[#FCF8F3] bg-[#262626] border border-[#C9A84C]/40 text-[#C9A84C] text-xs font-bold font-sans px-3 py-1 rounded-full">
                         {p}
                       </span>
                     ))}
@@ -224,7 +224,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               {product.weight && (
                 <div className="mt-5 grid grid-cols-2 gap-4">
                   {purityArray.includes("18K") && (
-                    <div className="bg-[#0F0A06] rounded-2xl p-5 text-center border border-[#C9A84C]/20">
+                    <div className="bg-[#0F0A06] bg-[#1A1A1A] rounded-2xl p-5 text-center border border-[#C9A84C]/20">
                       <p className="text-[10px] text-[#C9A84C] tracking-[3px] uppercase font-sans font-semibold">18K Gold</p>
                       <p className="font-serif text-2xl text-white mt-2">
                         {goldPriceLoading ? (
@@ -253,7 +253,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
 
               {/* Show size guide for categories that have size charts */}
               {sizeCategory && (
-                <div className="flex items-center justify-between pt-2 border-t border-[#F0E6D0]">
+                <div className="flex items-center justify-between pt-2 border-t border-[#F0E6D0] border-[#333333]">
                   <span className="text-xs uppercase tracking-wider text-[#9A8870] font-sans font-semibold">Size Guide</span>
                   <button
                     onClick={() => setShowSizeGuide(true)}
@@ -275,13 +275,13 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                   href={`https://wa.me/919369895157?text=Hello%20Mahadev%20Ratnam%2C%20I%20want%20to%20enquire%20about%20${encodeURIComponent(product.name)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold text-center py-3 rounded-full text-sm font-semibold flex items-center justify-center"
+                  className="btn-gold bg-[#C9A84C] text-[#0F0A06] text-center py-3 rounded-full text-sm font-semibold flex items-center justify-center"
                 >
                   Enquire on WhatsApp →
                 </a>
               </div>
 
-              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#F0E6D0] pt-6">
+              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#F0E6D0] border-[#333333] pt-6">
                 {[
                   { icon: "✦", label: "BIS Hallmarked" },
                   { icon: "◈", label: "Pan India Supply" },
@@ -302,7 +302,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
           <section className="max-w-7xl mx-auto px-5 lg:px-10 mt-20">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-12 h-[1px] bg-[#C9A84C]" />
-              <h2 className="font-serif text-2xl md:text-3xl text-[#2D2219]">Related Products</h2>
+              <h2 className="font-serif text-2xl md:text-3xl text-[#2D2219] text-[#F3EAD8]">Related Products</h2>
               <div className="w-12 h-[1px] bg-[#C9A84C]" />
             </div>
 

@@ -11,9 +11,12 @@ const supabase = createClient(
 // GET /api/orders?userId=xxx  — fetch all orders for a user
 export async function GET(request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const userId = searchParams.get("userId");
-    if (!userId) return NextResponse.json({ error: "userId required" }, { status: 400 });
+    // Authenticate user
+    const { data: { user }, error: authError } = await supabase.auth.getUser(request);
+    if (authError || !user) {
+      return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
+    }
+    const userId = user.id;
 
     const { data, error } = await supabase
       .from("orders")
@@ -30,12 +33,18 @@ export async function GET(request) {
 
 // POST /api/orders  — place a new order
 export async function POST(request) {
+  // Authenticate user via Supabase session cookie
+  const { data: { user }, error: authError } = await supabase.auth.getUser(request);
+  if (authError || !user) {
+    return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
+  }
+  const userId = user.id;
   try {
     const body = await request.json();
-    const { userId, cartItems, cartTotal, shippingAddress, notes } = body;
+    const { cartItems, cartTotal, shippingAddress, notes } = body;
 
-    if (!userId || !cartItems?.length) {
-      return NextResponse.json({ error: "userId and cartItems required" }, { status: 400 });
+    if (!cartItems?.length) {
+      return NextResponse.json({ error: "cartItems required" }, { status: 400 });
     }
 
     // Generate a readable order number: MR-YYYYMMDD-XXXX
@@ -80,7 +89,7 @@ export async function POST(request) {
     if (itemsError) throw itemsError;
 
     // 3. Clear the user's cart in Supabase after order is placed
-    await supabase.from("cart_items").delete().eq("user_id", userId);
+    await supabase.from("cart_items").delete().eq("user_id", user.id);
 
     // 4. Send confirmation email if Resend is configured
     if (process.env.RESEND_API_KEY) {
@@ -89,7 +98,7 @@ export async function POST(request) {
         const { data: userData } = await supabase
           .from("profiles")
           .select("email, name")
-          .eq("id", userId)
+          .eq("id", user.id)
           .single();
         
         if (userData?.email) {
